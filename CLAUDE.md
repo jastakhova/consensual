@@ -40,7 +40,7 @@ These three single-word triggers invoke meta-behavior. Treat them as protocol co
 ### RECONSIDER — pre-action vision check
 
 Before proceeding, check whether the action you're about to take contradicts:
-- the vision (B4–B8 in the LMD),
+- the vision (B4–B9 in the LMD),
 - the decision priorities (§4 below),
 - an existing design decision (any B or P).
 
@@ -134,6 +134,17 @@ These terms have specific meaning in Consensual. Do not conflate them with simil
 - **VRC** — Verifiable Relationship Credential (OpenVTC).
 - **VAC** *(proposed, not yet canonized)* — Verifiable Agreement Credential; a candidate primitive for representing Consensual agreements as VCs issued onto an R-DID. Flag as proposed when used; do not assume.
 - **Commitment** *(Project Weave term)* — the social-contract-level concept that corresponds to a Consensual **Agreement**. The *primitive* in Consensual is "Agreement"; the *concept* in PW's framing is "Commitment." Treat them as the same object viewed at different layers, not as distinct things.
+- **Self-Agreement** *(B9)* — an Agreement where author and receiver are the same party (the same P-DID). Models habit commitments, personal accountability, longevity tracking. Implemented as a degenerate R-DID with both endpoints equal to the same P-DID; same lifecycle and machinery as any other Agreement. Not a separate primitive — a generalization the existing primitive already supports.
+
+**Health-domain derived projections** *(B9; UI-surface vocabulary, NOT data-model primitives):*
+
+These terms appear in personal-health / longevity / habit-tracking UIs and map onto Agreement-primitive concepts. Code should manipulate the Agreement primitive, not duplicate primitives per UI surface.
+
+- **Habit** — UI projection of a recurring Self-Agreement.
+- **Streak** — UI projection of a window of consecutive successful state transitions on a recurring Self-Agreement.
+- **Log entry** — UI projection of a single Agreement state transition.
+- **Measurement** — structured data attached to an Agreement state transition (e.g. HRV reading, sleep hours, weight). Not a separate object; a payload on a transition.
+- **Household / group aggregate** (e.g. household meal plan, group fitness summary) — UI projection of a derived view computed across multiple participants' Self-Agreements; not a stored object in its own right.
 
 ---
 

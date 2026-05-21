@@ -1,7 +1,7 @@
 ---
 title: Consensual — Living Memory Document
 status: active
-last_updated: 2026-05-12
+last_updated: 2026-05-21
 maintainer: Day Waterbury
 ---
 
@@ -39,6 +39,7 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 - **B6** — *2026-05-12.* **Data continuity is load-bearing, not aspirational.** Legacy users / agreements / statuses port faithfully into v2; consent-respecting migration; no silent data loss. This is decision priority #1.
 - **B7** — *2026-05-12.* **Ecosystem position.** Consensual v2 is the *agreements-layer application* of the First Person stack, sibling to First Person PoC (iOS/Android wallet) and H2H Connect (Affinidi's product, deployed Feb 2026 at the Summit on Human Agency). The agreement primitive is what distinguishes Consensual from those connection/messaging-layer apps; treat it as the product IP. (Note: FPC and H2H are referenced here for internal context only — see CLAUDE.md §6 for public-coupling rules.)
 - **B8** — *2026-05-12.* **Ecosystem layer position.** Consensual v2 is the **commitment/agreement primitive at the People + Groups levels** of Project Weave's four-level model (People → Groups → Neighborhoods → Cities & Beyond). Implications: agreements must be **portable across deployments** (not bound to `app.consensu.al`); agreements involving witnesses or groups must articulate **forgetting semantics** when parties leave the network (see R8); the user-facing framing should mirror PW's "harms-prevented are the same protocols as benefits-enabled."
+- **B9** — *2026-05-21.* **Domain-model unification: the Agreement primitive is fully general.** Agreement covers (a) bilateral agreements between two parties (original use case), (b) **self-agreements** (habit commitments, personal accountability, longevity tracking), (c) multi-party agreements with witnesses or groups, and (d) **derived/aggregated views** across multiple participants' agreement sets (e.g. household meal planning from individual dietary self-commitments; group fitness from individual workout commitments). The same lifecycle and machinery (propose → agree → done | cancel | lock; witnesses; ticklers; notices) handles all of these without specialization. **A personal-health / longevity / habit-tracking / accountability application is the same application** — different UI surfaces over the same domain model, not a separate product. Implications: (1) R6's domain-model extraction must produce a model that supports self-agreements and aggregate-view derivation, not just the bilateral case the legacy code emphasized; (2) self-agreements implemented as a degenerate R-DID where both endpoints are the same P-DID; (3) health-domain vocabulary (habit, streak, log entry, measurement) is UI-surface vocabulary, not new data-model primitives — see `CLAUDE.md` §7.
 
 ---
 
@@ -57,6 +58,7 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 - **R6 (open, near-term)** — Domain-model extraction from `legacy/`. The agreement lifecycle, the notices/ticklers model, the witness role, the proposal vs. agreement distinction, the draft mechanics — all need to be re-expressed independently of Meteor/Angular before any substrate choice. Output is a domain-model spec, not code. [B2 → ...]
 - **R7 (open, near-term)** — Legacy-data inventory. What's the export shape from the Galaxy Mongo deployment? Is the deployment still live and reachable? What's the consent path for migration? [B6 → ...]
 - **R8 (open, long-arc)** — Forgetting semantics for witnesses, ticklers, and agreement history when a party leaves the network. Surfaced by B8 and by PW's "opt-in group participation with system-level forgetting." Non-trivial in a P2P substrate: who holds the witnessing record after the witness departs? Does the agreement remain valid? Does the tickler still fire? Not blocking near-term but must be answered before any agreement leaves a single-author lifecycle. [B8]
+- **R9 (open, near-term)** — Complete the remote branch rename. *Status:* `git push -u origin main` executed 2026-05-12 (`main` exists on origin and tracks). *Remaining:* (i) change GitHub default branch from `master` to `main` in the repository settings UI at `github.com/jastakhova/consensual/settings/branches` (cannot be done via `git` — GitHub refuses to delete the default branch, so this step must precede the delete); (ii) `git push origin --delete master`. User-action gated. [B4 → P6 → R9]
 
 ---
 
@@ -80,15 +82,17 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 
 ## Lobotomy Portals
 
-*Honestly empty at v1 of canonized LPs — no failure modes from the reboot era have been observed yet. Two candidates below pending user confirmation.*
-
 - **LP1 (CANDIDATE — pending confirmation)** — *Substrate-first paralysis.*
   - **Why:** the 2019 roadmap stalled in part because the trust/identity substrate Consensual implicitly needed didn't exist; we will not let a *different* unresolved substrate decision (OpenVTC integration, storage protocol choice, sync model) freeze near-term progress in 2026. The H2H + OpenVTC timing means waiting is no longer the failure mode it was — but over-deciding could become one.
   - **How to apply:** when near-term work surfaces a substrate question, log the question into R5 and proceed with the explicit working assumption "any reasonable OpenVTC-flavored substrate will satisfy this near-term need." Do not block, do not pre-architect the answer.
 
-- **LP2 (CANDIDATE — pending confirmation)** — *App-shaped thinking when the work is protocol-shaped.*
-  - **Why:** Project Weave's stance is "fund coordination, don't build platforms." Consensual is unambiguously building an app, but it must not solve at the app layer what should be solved at the protocol layer (identity, credentials, messaging, sync, storage).
-  - **How to apply:** when adding a Consensual-internal mechanism, ask "is this an OpenVTC / DIDComm / storage-protocol concern wearing Consensual clothing?" If yes, the work belongs upstream, not in this repo.
+- **LP2 (CANONIZED 2026-05-21)** — *App-shaped thinking when the work is primitive-shaped.*
+  - **Why:** Project Weave's stance is "fund coordination, don't build platforms." Consensual is unambiguously building an app, but it must not solve at the app layer what should be solved at the primitive / protocol layer (identity, credentials, messaging, sync, storage — or, as B9 demonstrated, the Agreement primitive itself). Canonized after the unification insight (B9): a "personal health app" temptation surfaced and was correctly resolved as "the same Agreement primitive with a different UI surface," not a separate app. The pattern is real and recurring.
+  - **How to apply:** when contemplating a new mechanism, feature subsystem, or sibling app, ask: "is this actually a UI surface or a protocol concern wearing app-feature clothing?" If the candidate is (a) an OpenVTC / DIDComm / storage-protocol concern → upstream it; (b) a different UI projection of the existing Agreement primitive → build it as a UI surface, not a new system. The default answer to "should we build a separate X app?" is *no, let's see how X maps onto the Agreement primitive first*.
+
+- **LP3 (CANONIZED 2026-05-21)** — *UI affordances that look destructive but are actually safe waste user trust as much as actually-destructive ones.*
+  - **Why:** 2026-05-19 incident. A paid Anthropic Max 5x subscriber was effectively locked out of claude.ai for hours because the magic-link login flow appeared to offer "create a new account" for an email with an existing paid account. The displayed affordance was actually a benign onboarding/rejoin path that would have reattached to the existing account — the data was always still there — but it was indistinguishable from a destructive duplicate-creation flow. The fear of losing a year of conversations and projects kept the user out longer than the auth issue itself did. Discovered the resolution on Reddit, not from the vendor.
+  - **How to apply:** when designing any Consensual UI flow that touches state-changing operations (declining, leaving, archiving, locking, unlocking, restoring, recovering, rejoining, deleting), the *safe-but-looks-scary* paths must be visually and verbally distinguishable from the *actually-destructive* paths. Confirmation copy should describe the actual effect, not euphemize ("your existing agreements will remain intact" rather than "continue"). A user should never have to research on Reddit whether clicking a button will destroy their data. Related: any "you appear to be a new user, let's get you set up" flow that fires on an *existing* user is a critical UX bug, not a feature.
 
 ---
 
@@ -96,32 +100,38 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 
 > **Read me first if you're picking up cold.**
 
-- **Session 1 paused 2026-05-12 after the P6 commit.** Continuity scaffolding written and committed; legacy code quarantined into `legacy/`; branch renamed `master → main` locally. Remote rename (push `main` to origin, delete `origin/master`, update GitHub default branch) **not yet done** — deferred pending user authorization.
+- **Paused 2026-05-21 after the REMEMBER pass that produced B9 + canonized LP2 + added LP3.** Continuity scaffolding committed 2026-05-12 (P6). `main` pushed to origin shortly after. GitHub default-branch change + `origin/master` deletion still pending (R9). AWAKEN end-to-end test still not performed — remains the primary validation owed.
 
-- **What's done in this session:**
-  - Repo state surveyed (Meteor 2.12, AngularJS 1.x, Cordova, MongoDB, deployment to Galaxy at `app.consensu.al`); last feature work 2019-11; 2023-06-15 partial Meteor-update attempt stalled.
-  - 2026 framing locked: rewrite (not revive); single repo with `legacy/` quarantine; rewrite at root on `main`; substrate direction = OpenVTC-flavored / DIDComm / local-first; data continuity is non-negotiable; ecosystem position = agreements-layer app of First Person stack at the People + Groups levels of Project Weave's four-level model.
-  - Decision priorities ratified (see `CLAUDE.md` §4).
-  - LMD + `CLAUDE.md` written; legacy code moved; branch renamed locally. (Bundled as P6.)
+- **What's done across the session(s) so far:**
+  - *2026-05-12 (P6):* LMD + `CLAUDE.md` written and committed; pre-2026 codebase quarantined into `legacy/`; `master → main` rename locally + pushed to origin.
+  - *2026-05-19 (incident, not Consensual work):* paid claude.ai login crisis (server-side magic-link flow appearing to offer new-account creation for an existing paid email). Resolved by completing the onboarding flow — the "create new account" affordance was a benign rejoin path; data was always intact. Lesson canonized as **LP3**.
+  - *2026-05-21 (this REMEMBER pass):*
+    - **B9** canonized: domain-model unification. Agreement primitive subsumes self-agreements, multi-party agreements, and derived/aggregate views. Health / longevity / habit-tracking is the same application at a different UI surface, not a separate product.
+    - **LP2** canonized (was candidate): applied in real time when scoping the unification — the "should we build a separate health app?" temptation was correctly resolved as "no, same Agreement primitive, different UI surface."
+    - **R9** added: remaining remote-rename steps (GitHub default-branch UI + `origin/master` deletion).
+    - **`CLAUDE.md` §7 extended** with `Self-Agreement` and a `Health-domain derived projections` block (Habit / Streak / Log entry / Measurement — explicitly UI-surface vocabulary, not data-model primitives).
+    - **External artifact produced** (not in repo): a context blurb summarizing Consensual + stack + design priorities + unification, for use in a downstream Claude session that will generate a Claude Code prompt for a personal-health / longevity application. The blurb is a derived summary of LMD + `CLAUDE.md` — if it gets out of sync with those documents, the in-repo documents win.
 
-- **Immediate next steps (for the next session):**
-  1. Test AWAKEN end-to-end in a fresh session — this is the primary validation of the whole continuity system.
-  2. If AWAKEN reads cleanly, push the `master → main` rename to origin: `git push -u origin main && git push origin --delete master`, then update GitHub default branch in the UI.
-  3. Begin R6 (domain-model extraction from `legacy/`) or R7 (legacy-data inventory) — user picks which to tackle first.
+- **Immediate next steps:**
+  1. **Test AWAKEN end-to-end in a fresh session.** Still the primary owed validation of the continuity system. Has not yet been performed.
+  2. **Finish R9.** User-action gated: change GitHub default branch (`master` → `main`) in the repo's branch settings UI, then run `git push origin --delete master`.
+  3. **Pick a near-term track to actually start:** R6 (domain-model extraction from `legacy/`, now with B9-expanded scope — must support self-agreements and aggregate-view derivation) or R7 (legacy-data inventory and migration plan).
 
 - **Deferred / not started:**
-  - R5: Substrate selection beyond the OpenVTC / DIDComm direction.
-  - R6: Domain-model extraction from `legacy/`.
-  - R7: Legacy-data inventory and migration plan.
-  - R8: Forgetting semantics for witnesses and ticklers.
+  - R5: substrate intersection selection beyond the OpenVTC / DIDComm direction.
+  - R6: domain-model extraction from `legacy/` (B9-expanded scope).
+  - R7: legacy-data inventory and migration plan.
+  - R8: forgetting semantics for witnesses, ticklers, and group participants.
+  - R9: remote-rename completion (GitHub UI step + `origin/master` deletion).
   - Modern stack choice for the app shell (cross-platform target, language, build).
 
 - **Blocked:** nothing currently.
 
 - **Open / ambiguous:**
-  - Whether the Galaxy deployment + Mongo data are still reachable (assumed not; needs confirmation in next session).
-  - LP1 (substrate-first paralysis) and LP2 (app-shaped thinking when work is protocol-shaped) remain **candidates** pending canonization.
-  - Terminology (`CLAUDE.md` §7) — accepted as drafted but should be validated against real `legacy/` reading in the next session, particularly the Agreement / Proposal / Draft distinction.
+  - Whether the Galaxy deployment + Mongo data are still reachable (assumed not; needs confirmation when R7 starts).
+  - **LP1 (substrate-first paralysis)** remains a candidate pending real-world evidence either way.
+  - Terminology in `CLAUDE.md` §7 — accepted as drafted but should be validated against actual `legacy/` reading when R6 begins, especially the Agreement / Proposal / Draft distinction and the new Self-Agreement entry.
+  - The external context blurb (2026-05-21) is not saved in-repo. If it becomes a recurring artifact, consider committing it as `docs/external_prompt_blurb.md` with an explicit "LMD + `CLAUDE.md` take precedence on conflict" header. For now, regenerate from those docs when needed.
 
 ---
 
