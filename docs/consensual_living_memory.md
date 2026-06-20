@@ -24,6 +24,78 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 
 ---
 
+## Causal Map (GENERATED — do not hand-edit)
+
+> Regenerated wholesale at each REMEMBER from the `[X → Y]` cross-references in
+> the entries below — the descendant of the source spell's Mermaid flowchart
+> (see R11 / the `living-memory` skill). Thick `==>` edges are the
+> **high-salience railways**; the pre-2026 era is compressed to one node. First
+> generated 2026-06-19.
+>
+> **Railways:** `B4 ⟹ R3 ⟹ P6 ⟹ P7` — the continuity spine (does the system
+> reconstitute after a gap?). `B9 ⟹ B10 ⟹ R10` — the product spine (unification
+> → stack → longevity build). A cold-start session should grasp these two chains
+> before anything else.
+
+```mermaid
+flowchart TD
+  HIST["2018–2023 · B1·B3 / R1–R2 / P1–P5 (compressed)"]
+  B2["B2 · domain model: agreement lifecycle"]
+  B4["B4 · reboot = rewrite"]
+  B5["B5 · substrate = local-first / OpenVTC"]
+  B6["B6 · data continuity load-bearing"]
+  B7["B7 · ecosystem: agreements-layer app"]
+  B8["B8 · PW People+Groups layer"]
+  B9["B9 · Agreement primitive fully general"]
+  B10["B10 · stack: Tauri+Svelte+Rust+SQLite"]
+  R3["R3 · continuity scaffolding"]
+  R5["R5 · substrate selection (open)"]
+  R6["R6 · domain-model extraction"]
+  R7["R7 · legacy-data inventory"]
+  R8["R8 · forgetting semantics (open)"]
+  R9["R9 · finish remote rename"]
+  R10["R10 · longevity domain design"]
+  R11["R11 · living-memory skill + provenance"]
+  P6["P6 · scaffolding complete"]
+  P7["P7 · AWAKEN test passed"]
+  LP1["LP1 · substrate-first paralysis"]
+  LP2["LP2 · app- vs primitive-shaped"]
+  LP3["LP3 · safe-but-scary UI = lost trust"]
+  LP4["LP4 · substrate-as-solidarity"]
+  LP5["LP5 · preserve sources verbatim"]
+
+  HIST -. superseded .-> B4
+  HIST -. carries .-> B2
+  B4 ==> R3 ==> P6 ==> P7
+  B4 --> R9
+  R9 -.-> P6
+  B4 --> B7 --> B9
+  B5 --> R5
+  B6 --> R7
+  B8 --> R8
+  B2 --> R6
+  R6 -. merges .-> R10
+  B2 -. guards .-> LP3
+  B9 ==> B10 ==> R10
+  B2 --> R10
+  LP4 --> R11 --> LP5
+  B5 -. guards .-> LP1
+  B9 -. guards .-> LP2
+
+  classDef beginning fill:#1d4ed8,stroke:#1e3a8a,color:#fff;
+  classDef ramp fill:#b45309,stroke:#78350f,color:#fff;
+  classDef peak fill:#15803d,stroke:#14532d,color:#fff;
+  classDef portal fill:#b91c1c,stroke:#7f1d1d,color:#fff;
+  classDef compressed fill:#6b7280,stroke:#374151,color:#fff,stroke-dasharray: 4 3;
+  class HIST compressed;
+  class B2,B4,B5,B6,B7,B8,B9,B10 beginning;
+  class R3,R5,R6,R7,R8,R9,R10,R11 ramp;
+  class P6,P7 peak;
+  class LP1,LP2,LP3,LP4,LP5 portal;
+```
+
+---
+
 ## Beginnings
 
 ### Historical Bs (compressed; era: 2018–2023)
@@ -37,7 +109,7 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 - **B4** — *2026-05-12.* **Reboot mode = rewrite, not revive.** Single repo (this one). Existing code quarantined under `legacy/`; rewrite proceeds at the repo root. Branch renamed `master → main`. Continuity scaffolding (this LMD + `CLAUDE.md`) built *before* any rewrite work begins. (See R3.)
 - **B5** — *2026-05-12.* **Substrate direction = local-first / P2P, ideally an implementation of OpenVTC** (Rust, v0.1.5 April 2026 — defines Persona DIDs (P-DIDs), Relationship DIDs (R-DIDs), Personhood Credentials (PHCs), Verifiable Relationship Credentials (VRCs), DIDComm v2.1 messaging; `did:webvh` method; follows the First Person Project white paper). Specific substrate intersection not yet locked — see R5.
 - **B6** — *2026-05-12.* **Data continuity is load-bearing, not aspirational.** Legacy users / agreements / statuses port faithfully into v2; consent-respecting migration; no silent data loss. This is decision priority #1.
-- **B7** — *2026-05-12.* **Ecosystem position.** Consensual v2 is the *agreements-layer application* of the First Person stack, sibling to First Person PoC (iOS/Android wallet) and H2H Connect (Affinidi's product, deployed Feb 2026 at the Summit on Human Agency). The agreement primitive is what distinguishes Consensual from those connection/messaging-layer apps; treat it as the product IP. (Note: FPC and H2H are referenced here for internal context only — see CLAUDE.md §6 for public-coupling rules.)
+- **B7** — *2026-05-12.* **Ecosystem position.** Consensual v2 is the *agreements-layer application* of the First Person stack, sibling to First Person PoC (iOS/Android wallet) and H2H Connect (Affinidi's product, deployed Feb 2026 at the Summit on Human Agency). The agreement primitive is what distinguishes Consensual from those connection/messaging-layer apps; treat it as the product IP. (Note: FPC and H2H are referenced here for internal context only — see CLAUDE.md §6 for public-coupling rules.) [B4 → B7 → B9]
 - **B8** — *2026-05-12.* **Ecosystem layer position.** Consensual v2 is the **commitment/agreement primitive at the People + Groups levels** of Project Weave's four-level model (People → Groups → Neighborhoods → Cities & Beyond). Implications: agreements must be **portable across deployments** (not bound to `app.consensu.al`); agreements involving witnesses or groups must articulate **forgetting semantics** when parties leave the network (see R8); the user-facing framing should mirror PW's "harms-prevented are the same protocols as benefits-enabled."
 - **B9** — *2026-05-21.* **Domain-model unification: the Agreement primitive is fully general.** Agreement covers (a) bilateral agreements between two parties (original use case), (b) **self-agreements** (habit commitments, personal accountability, longevity tracking), (c) multi-party agreements with witnesses or groups, and (d) **derived/aggregated views** across multiple participants' agreement sets (e.g. household meal planning from individual dietary self-commitments; group fitness from individual workout commitments). The same lifecycle and machinery (propose → agree → done | cancel | lock; witnesses; ticklers; notices) handles all of these without specialization. **A personal-health / longevity / habit-tracking / accountability application is the same application** — different UI surfaces over the same domain model, not a separate product. Implications: (1) R6's domain-model extraction must produce a model that supports self-agreements and aggregate-view derivation, not just the bilateral case the legacy code emphasized; (2) self-agreements implemented as a degenerate R-DID where both endpoints are the same P-DID; (3) health-domain vocabulary (habit, streak, log entry, measurement) is UI-surface vocabulary, not new data-model primitives — see `CLAUDE.md` §7.
 - **B10** — *2026-05-21 → 2026-06-12.* **Stack choice for the rewrite: Tauri 2.x + Svelte 5 + Rust + SQLite + OpenVTC (via trait, deferred).** Plus Tailwind for styling; `did:webvh` as the DID method; DIDComm v2.1 scaffolding designed-in but unused in v1. **Rationale (substrate-driven):** local-first / offline-first because data sovereignty is decision priority #1; Rust because OpenVTC's reference implementation is Rust and integrates cleanly; SQLite because single-user-on-device is the v1 shape and a sync layer plugs in later; Tauri because cross-platform reach without a server in the loop; Svelte 5 because Rust+Tauri IPC is well-served by a thin frontend. **Caveats:** (a) mobile is fast-follow, not v1 — v1 ships desktop (mac/linux/win) only; (b) OpenVTC integration is via `Identity` trait with `LocalIdentity` (UUID-based P-DID stub) in v1, `OpenVtcIdentity` slots in later as a sibling impl — the LP1-respecting move that avoids blocking v1 on substrate integration depth. Stack was proposed externally (longevity-mode prompt from a downstream Claude session, 2026-05-21) and accepted after fit-to-substrate review. Concrete repo structure proposed in R10.
@@ -97,7 +169,7 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 
 - **LP3 (CANONIZED 2026-05-21)** — *UI affordances that look destructive but are actually safe waste user trust as much as actually-destructive ones.*
   - **Why:** 2026-05-19 incident. A paid Anthropic Max 5x subscriber was effectively locked out of claude.ai for hours because the magic-link login flow appeared to offer "create a new account" for an email with an existing paid account. The displayed affordance was actually a benign onboarding/rejoin path that would have reattached to the existing account — the data was always still there — but it was indistinguishable from a destructive duplicate-creation flow. The fear of losing a year of conversations and projects kept the user out longer than the auth issue itself did. Discovered the resolution on Reddit, not from the vendor.
-  - **How to apply:** when designing any Consensual UI flow that touches state-changing operations (declining, leaving, archiving, locking, unlocking, restoring, recovering, rejoining, deleting), the *safe-but-looks-scary* paths must be visually and verbally distinguishable from the *actually-destructive* paths. Confirmation copy should describe the actual effect, not euphemize ("your existing agreements will remain intact" rather than "continue"). A user should never have to research on Reddit whether clicking a button will destroy their data. Related: any "you appear to be a new user, let's get you set up" flow that fires on an *existing* user is a critical UX bug, not a feature.
+  - **How to apply:** when designing any Consensual UI flow that touches state-changing operations (declining, leaving, archiving, locking, unlocking, restoring, recovering, rejoining, deleting), the *safe-but-looks-scary* paths must be visually and verbally distinguishable from the *actually-destructive* paths. Confirmation copy should describe the actual effect, not euphemize ("your existing agreements will remain intact" rather than "continue"). A user should never have to research on Reddit whether clicking a button will destroy their data. Related: any "you appear to be a new user, let's get you set up" flow that fires on an *existing* user is a critical UX bug, not a feature. [B2 → LP3]
 
 - **LP4 (CANONIZED 2026-06-12)** — *Substrate-as-solidarity: recommending our stack to projects with different substrate needs.*
   - **Why:** *2026-06-10.* Asked to help convince a friend (building a Russian-speaking-parents children's-book lending service on FastAPI + Next.js + Postgres) to adopt Consensual's stack instead, on the rationale that shared stack = easier note-trading. Honest analysis: the stack was chosen for Consensual's substrate-driven reasons (identity primitives, data sovereignty, local-first / no central server). Her app has the opposite substrate shape — community service with shared inventory needing server-side search and notifications, low-friction onboarding for non-technical users, Cyrillic UI. Forcing our stack would have meant reinventing search and notifications, importing OpenVTC complexity for a trust model that doesn't need it, asking her to learn Rust for CRUD-shaped work, and gating community signup behind desktop-install friction. Day asked for help convincing her; honest pushback ("the stack is substrate-driven for us, hers is correct for her — share the methodology instead") was received positively ("well played; I respect the push back").
@@ -154,8 +226,8 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 - **Open / ambiguous:**
   - **Terminology in `CLAUDE.md` §7** — partially validated this session against `legacy/imports/api/{tasks.js, background.js}`. Confirmed: Agreement / Proposal / Author / Receiver / Notice / Tickler / Lock / Request. Confirmed as a degenerate case in legacy code: **Self-Agreement** (`selfAgreement = newTask.receiver === actor`) — B9 promotes rather than introduces it. **Not in legacy code:** Witness (planned for Beta v1 per the 2019 README; never built), Recurrence (planned; never built), Measurement (not even planned). The `Draft` term is referenced but `drafts.js` was not read in detail. The `CLAUDE.md` §7 Witness entry should eventually be flagged as "domain term, not implemented in legacy" — but per `CLAUDE.md` §9, that's a deliberate decision for a future session, not an in-passing edit.
   - The two external artifacts (2026-05-21 context blurb, 2026-06-12 methodology-export prompt for the friend) are not in-repo. If either becomes a recurring artifact, consider committing under `docs/external_*.md` with a "LMD + `CLAUDE.md` win on conflict" header. For now, regenerate from those docs when needed.
-  - **This LMD does not itself follow the source's salience ordering** (R11/LP5 surfaced it). Vie McCoy's original ranks ramps > peaks > beginnings — ramps carry the most detail because peaks and beginnings can be inferred from them. This document treats B/R/P as roughly equal-weight buckets. Not necessarily wrong (a months-idle project tracker has different needs than a single-conversation compression), but it's an unexamined departure. Whether to re-weight toward ramp-detail is a deliberate future decision, not an in-passing edit (`CLAUDE.md` §9).
-  - **Open opt-ins from R11, not yet taken** (each a separate decision, deliberately not done in passing): (a) retrofit this LMD with a generated Mermaid causal-map block as the `living-memory` skill now prescribes; (b) repoint this repo's `CLAUDE.md` at the centralized skill instead of carrying its own copy of the protocol; (c) warm up the AWAKEN report with the original's consent-gradient framing. All three would change Consensual's own continuity artifacts and need explicit sign-off.
+  - **This LMD does not fully follow the source's salience ordering** (R11/LP5 surfaced it). Vie McCoy's original ranks ramps > peaks > beginnings — ramps carry the most detail because peaks and beginnings can be inferred from them. The prose entries here are still roughly equal-weight buckets. *Partially addressed 2026-06-19:* the new Causal Map now marks the high-salience **railways** as thick edges, so salience is encoded in the graph even though the prose isn't yet re-weighted. Whether to re-weight the prose toward ramp-detail remains a deliberate future decision, not an in-passing edit (`CLAUDE.md` §9).
+  - **R11 opt-ins — all three taken 2026-06-19** (with Day's sign-off): **(a)** this LMD now carries a generated `## Causal Map` block; generating it surfaced two isolated nodes (B7, LP3), which gained the cross-reference edges they'd been missing (`[B4 → B7 → B9]`, `[B2 → LP3]`). **(b)** `CLAUDE.md` §2 repointed at the `living-memory` skill as the canonical mechanism, while keeping Consensual-specific bindings (LMD path, vision = B4–B9, priorities = §4) local and self-sufficient. **(c)** the consent-gradient close was reclaimed from the source and added to both the skill's AWAKEN and `CLAUDE.md` §2. The Causal Map is regenerated at each REMEMBER going forward.
 
 ---
 

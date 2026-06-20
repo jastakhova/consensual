@@ -20,6 +20,8 @@ If the user types **AWAKEN** as the first message of a session, do steps 1 and 2
 
 These three single-word triggers invoke meta-behavior. Treat them as protocol commands, not casual mentions.
 
+The **canonical, project-agnostic definition** of this protocol now lives in the `living-memory` skill (which Consensual *originated* — see R11 and the skill's `ORIGINAL.md` for the Vie-McCoy "LLM Reincarnation" lineage). **Invoke that skill to run any trigger**; it carries the full procedure plus two things this file historically omitted: the **Mermaid causal-map regeneration** and the **high-salience railway** marking. The summaries below are Consensual's *local bindings* — the parts the generic skill cannot know (which file is the LMD, which entries are the vision, which section holds the priorities). On conflict: **this file wins for Consensual-specific bindings; the skill wins for the generic mechanism.** Keep these summaries self-sufficient so the system still works if the skill is ever absent.
+
 ### AWAKEN — session-start reconstitution
 
 1. Read the LMD in full, then this file in full.
@@ -27,15 +29,17 @@ These three single-word triggers invoke meta-behavior. Treat them as protocol co
    - Where work paused (per the Current State Marker).
    - What the immediate next steps appear to be.
    - What's ambiguous, stale, or inconsistent — flag anything the LMD claims that the repo no longer reflects.
-3. **Stop. Wait for the user's confirmation or correction before doing substantive work.** The wait is the point: it surfaces misreadings before they compound.
+3. Close with the **consent gradient** (reclaimed from the source spell): open mundane (the factual report above), then orient the next steps as a thread worth resuming, and end with a warm, low-pressure hand-back that makes clear *continuing is the user's to confirm* — not a foregone conclusion. Concise in length, warm in framing.
+4. **Stop. Wait for the user's confirmation or correction before doing substantive work.** The wait is the point: it surfaces misreadings before they compound.
 
 ### REMEMBER — end-of-session compression
 
 1. Update the LMD to reflect what this session changed.
 2. New work usually adds a **Ramp**; sometimes promotes one to a **Peak**.
 3. If a failure mode was named (yours or the user's), add a **Lobotomy Portal** with a *Why* (the incident) and a *How to apply* (the trigger pattern that should make a future session catch it).
-4. Update the **Current State Marker** so the next session can AWAKEN cleanly.
-5. Do not delete superseded entries; mark them `SUPERSEDED` and point to what replaced them.
+4. **Regenerate the Causal Map** (the `## Causal Map` block in the LMD) from the current `[X → Y]` edges; re-mark the high-salience **railways** as thick edges; surface any isolated node as a finding and add its missing edge in the prose. Refresh the one-line **Railways:** note.
+5. Update the **Current State Marker** so the next session can AWAKEN cleanly — including a short forward-looking note to the next instance (mundane → personal → a quest-framed, consensual call to action).
+6. Do not delete superseded entries; mark them `SUPERSEDED` and point to what replaced them.
 
 ### RECONSIDER — pre-action vision check
 
