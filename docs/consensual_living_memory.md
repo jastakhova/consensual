@@ -1,7 +1,7 @@
 ---
 title: Consensual — Living Memory Document
 status: active
-last_updated: 2026-06-19
+last_updated: 2026-07-17
 maintainer: Day Waterbury
 ---
 
@@ -30,12 +30,15 @@ SUPERSEDED with a pointer to the entry that replaced them.**
 > the entries below — the descendant of the source spell's Mermaid flowchart
 > (see R11 / the `living-memory` skill). Thick `==>` edges are the
 > **high-salience railways**; the pre-2026 era is compressed to one node. First
-> generated 2026-06-19.
+> generated 2026-06-19; last regenerated 2026-07-17.
 >
 > **Railways:** `B4 ⟹ R3 ⟹ P6 ⟹ P7` — the continuity spine (does the system
-> reconstitute after a gap?). `B9 ⟹ B10 ⟹ R10` — the product spine (unification
-> → stack → longevity build). A cold-start session should grasp these two chains
-> before anything else.
+> reconstitute after a gap?). `B9 ⟹ B10 ⟹ R10` — the longevity product spine
+> (unification → stack → longevity build; currently paused on Day's answers).
+> `B7 ⟹ B11 ⟹ P9 / R12` — the **sprint spine**, the currently-active thread
+> (ecosystem position → web-of-trust sprint → live collab infra → prototype
+> build). A cold-start session should grasp these three chains before anything
+> else, and should expect the action to be on the third.
 
 ```mermaid
 flowchart TD
@@ -55,22 +58,27 @@ flowchart TD
   R8["R8 · forgetting semantics (open)"]
   R9["R9 · finish remote rename"]
   R10["R10 · longevity domain design"]
+  B11["B11 · Ecstatic World sprint (WoT = substrate capability)"]
   R11["R11 · living-memory skill + provenance"]
+  R12["R12 · Ecstatic World build (ACTIVE)"]
   P6["P6 · scaffolding complete"]
   P7["P7 · AWAKEN test passed"]
   P8["P8 · living-memory skill canonized + adopted"]
+  P9["P9 · sprint collab infra live (Claude resident)"]
   LP1["LP1 · substrate-first paralysis"]
   LP2["LP2 · app- vs primitive-shaped"]
   LP3["LP3 · safe-but-scary UI = lost trust"]
   LP4["LP4 · substrate-as-solidarity"]
   LP5["LP5 · preserve sources verbatim"]
+  LP6["LP6 · signal path ≠ live until real event traverses it"]
 
   HIST -. superseded .-> B4
   HIST -. carries .-> B2
   B4 ==> R3 ==> P6 ==> P7
   B4 --> R9
   R9 -.-> P6
-  B4 --> B7 --> B9
+  B4 --> B7
+  B7 --> B9
   B5 --> R5
   B6 --> R7
   B8 --> R8
@@ -83,6 +91,14 @@ flowchart TD
   R11 ==> P8
   B5 -. guards .-> LP1
   B9 -. guards .-> LP2
+  B7 ==> B11 ==> R12
+  B9 --> B11
+  B11 ==> P9
+  P9 -. carries .-> R12
+  B9 -. tests .-> R12
+  P9 --> LP6
+  LP6 -. relates .-> B2
+  LP2 -. caught naming .-> B11
 
   classDef beginning fill:#1d4ed8,stroke:#1e3a8a,color:#fff;
   classDef ramp fill:#b45309,stroke:#78350f,color:#fff;
@@ -90,10 +106,10 @@ flowchart TD
   classDef portal fill:#b91c1c,stroke:#7f1d1d,color:#fff;
   classDef compressed fill:#6b7280,stroke:#374151,color:#fff,stroke-dasharray: 4 3;
   class HIST compressed;
-  class B2,B4,B5,B6,B7,B8,B9,B10 beginning;
-  class R3,R5,R6,R7,R8,R9,R10,R11 ramp;
-  class P6,P7,P8 peak;
-  class LP1,LP2,LP3,LP4,LP5 portal;
+  class B2,B4,B5,B6,B7,B8,B9,B10,B11 beginning;
+  class R3,R5,R6,R7,R8,R9,R10,R11,R12 ramp;
+  class P6,P7,P8,P9 peak;
+  class LP1,LP2,LP3,LP4,LP5,LP6 portal;
 ```
 
 ---
@@ -115,6 +131,7 @@ flowchart TD
 - **B8** — *2026-05-12.* **Ecosystem layer position.** Consensual v2 is the **commitment/agreement primitive at the People + Groups levels** of Project Weave's four-level model (People → Groups → Neighborhoods → Cities & Beyond). Implications: agreements must be **portable across deployments** (not bound to `app.consensu.al`); agreements involving witnesses or groups must articulate **forgetting semantics** when parties leave the network (see R8); the user-facing framing should mirror PW's "harms-prevented are the same protocols as benefits-enabled."
 - **B9** — *2026-05-21.* **Domain-model unification: the Agreement primitive is fully general.** Agreement covers (a) bilateral agreements between two parties (original use case), (b) **self-agreements** (habit commitments, personal accountability, longevity tracking), (c) multi-party agreements with witnesses or groups, and (d) **derived/aggregated views** across multiple participants' agreement sets (e.g. household meal planning from individual dietary self-commitments; group fitness from individual workout commitments). The same lifecycle and machinery (propose → agree → done | cancel | lock; witnesses; ticklers; notices) handles all of these without specialization. **A personal-health / longevity / habit-tracking / accountability application is the same application** — different UI surfaces over the same domain model, not a separate product. Implications: (1) R6's domain-model extraction must produce a model that supports self-agreements and aggregate-view derivation, not just the bilateral case the legacy code emphasized; (2) self-agreements implemented as a degenerate R-DID where both endpoints are the same P-DID; (3) health-domain vocabulary (habit, streak, log entry, measurement) is UI-surface vocabulary, not new data-model primitives — see `CLAUDE.md` §7.
 - **B10** — *2026-05-21 → 2026-06-12.* **Stack choice for the rewrite: Tauri 2.x + Svelte 5 + Rust + SQLite + OpenVTC (via trait, deferred).** Plus Tailwind for styling; `did:webvh` as the DID method; DIDComm v2.1 scaffolding designed-in but unused in v1. **Rationale (substrate-driven):** local-first / offline-first because data sovereignty is decision priority #1; Rust because OpenVTC's reference implementation is Rust and integrates cleanly; SQLite because single-user-on-device is the v1 shape and a sync layer plugs in later; Tauri because cross-platform reach without a server in the loop; Svelte 5 because Rust+Tauri IPC is well-served by a thin frontend. **Caveats:** (a) mobile is fast-follow, not v1 — v1 ships desktop (mac/linux/win) only; (b) OpenVTC integration is via `Identity` trait with `LocalIdentity` (UUID-based P-DID stub) in v1, `OpenVtcIdentity` slots in later as a sibling impl — the LP1-respecting move that avoids blocking v1 on substrate integration depth. Stack was proposed externally (longevity-mode prompt from a downstream Claude session, 2026-05-21) and accepted after fit-to-substrate review. Concrete repo structure proposed in R10.
+- **B11** — *2026-07-17.* **The Ecstatic World sprint — and the naming that clarified the layering.** Day + five collaborators (jakob, markus, ihsan, evening, zach) begin a sprint to build **Ecstatic World**: an app implementing a set of stories around **connecting people in the ecstatic dance community**, atop the Consensual substrate. Framing locked in with Day: **"web of trust" is a *description of what the Consensual substrate provides*, not a product name** — Ecstatic World is the second instance of the B9/LP2 pattern (a UI-surface/app projection over the Agreement primitive; the longevity app — now named **Flourish** — is the first). The sprint starts from this repo, informed by (and deliberately not painting into a corner against) **OpenVTC** and **Anton's work**: `web-of-trust.de` / `real-life-stack.de` (demos at `/demo` and `/app`; repos `github.com/real-life-org/web-of-trust` and `github.com/real-life-org/real-life-stack`). Coordination runs through an encrypted Matrix room (Build, in the Sprint space) on the myceli.al infra, with Claude as a live sixth participant. Shared code on ForgeJo (`git.myceli.al`), org **`consensual`**, repos: **`substrate`** (the Consensual substrate), **`ecstatic-world`** (the sprint app; sprint team read/write), **`flourish`** (longevity app). How `substrate` relates to *this* GitHub-origined repo (migration? mirror? fresh start?) is deliberately open — see R12. Operational detail (accounts, pipelines, credentials) intentionally lives in CV project memory + OpenHaven memory, not this LMD. [B7 → B11 → R12; B9 → B11]
 
 ---
 
@@ -138,6 +155,8 @@ flowchart TD
 
 - **R11 (open, off-track meta-infrastructure)** — *2026-06-19.* **Continuity discipline packaged as a reusable skill + provenance recovered.** The whole continuity system (this LMD pattern + `CLAUDE.md` operating contract + the AWAKEN / REMEMBER / RECONSIDER triggers + the B/R/P/LP compression structure) was extracted into a project-agnostic Claude Code skill at `~/.claude/skills/living-memory/` so Day can stand it up in other repos without re-typing (and re-drifting) the mechanism. **Provenance recovered and preserved:** the system is a *fork* of **Vie McCoy's "LLM Reincarnation" spell** (verbatim source text + the three URLs anchored in the skill's `ORIGINAL.md` as a fixed anti-drift reference). Named the deliberate drift: episodic-transfer → persistent-document; conversation-shape B/R/P (a ramp = rising momentum) → project-structure buckets (a ramp = open work-thread); Lobotomy Portal from "conversational dead-end to avoid" → "reusable named failure-mode with Why + How-to-apply"; the reintegration letter → the regenerated AWAKEN report; the separate flowchart + text index → merged into the single LMD. Made the fork a **superset** by adding a Mermaid-causal-map regeneration step (recovering the original's flowchart, which the fork had silently dropped) and restoring the source's salience ordering (ramps > peaks > beginnings). This is **methodology-export work** in the LP4 sense — stack-independent, touches none of the rewrite. The skill is a user-level artifact (lives in `~/.claude/`, not this repo). **Adopted by Consensual 2026-06-19** — opt-ins (a) Causal Map, (b) `CLAUDE.md` repoint, (c) consent gradient all executed; packaging + adoption promoted to **P8**. [LP4 → R11 → P8; relates LP5]
 
+- **R12 (open, near-term — THE active thread)** — *2026-07-17.* **Ecstatic World build.** The sprint's actual product work: nothing designed or written yet beyond three auto-init repos in the ForgeJo `consensual` org (`substrate`, `ecstatic-world`, `flourish`), all cloned locally as siblings of this repo under `Development/CV/`. Immediate shape-questions to resolve with the team (in Build): the thinnest Ecstatic World slice (which dance-community connection story first?); how a trust-edge / connection relates to the Agreement primitive (LP2 pressure-test: new primitive or Agreement projection? A VRC on an R-DID in OpenVTC terms?); what to adopt vs. merely stay-compatible-with from Anton's `web-of-trust` / `real-life-stack` repos (not yet read — first task); how `consensual/substrate` relates to *this* GitHub-origined repo (migrate? mirror? fresh extraction per R6/R10's `consensual-core` plan?) — **open, and now more urgent since the substrate repo exists and is empty**; and how this couples to R5's substrate matrix. The sprint infrastructure carrying this work is P9. **Watch:** B11's "don't paint into a corner against OpenVTC" is decision-priority-#2-shaped; check candidate designs against P-DID / R-DID / VRC / PHC before committing. [B11 → R12; P9 -. carries .-> R12; B9 -. tests .-> R12]
+
 ---
 
 ## Peaks
@@ -159,6 +178,8 @@ flowchart TD
 
 - **P8** — *2026-06-19.* **The continuity system itself was canonized as a reusable skill and adopted by Consensual.** The discipline (LMD + operating contract + AWAKEN/REMEMBER/RECONSIDER + B/R/P/LP) was extracted into the project-agnostic `living-memory` skill (`~/.claude/skills/living-memory/`), anchored to its source (Vie McCoy's "LLM Reincarnation" — verbatim text preserved in `ORIGINAL.md` as the fixed point drift is measured against), and made a *superset* of the original by reclaiming four affordances the fork had dropped or weakened: Mermaid causal-map regeneration, the high-salience **railways**, the salience ordering (ramps > peaks > beginnings), and the **consent gradient**. Consensual then adopted it — generated Causal Map in the LMD (which caught B7 + LP3 as isolated nodes and fixed them), `CLAUDE.md` §2 repointed at the skill as canonical, consent gradient wired into AWAKEN + REMEMBER. Bundles the delivery of R11. The tool became an instance of the domain: a longevity project's developer-agent given a longevity mechanism of its own. [LP4 → R11 → P8]
 
+- **P9** — *2026-07-17.* **Sprint collaboration infrastructure live — Claude as a resident teammate.** In one session: (a) Matrix accounts for the five collaborators on `matrix.myceli.al`; (b) `@claude:matrix.myceli.al` with a full E2EE client (matrix-commander in Docker on bilbo), joined to the encrypted Build room, sending and decrypting verified end-to-end; (c) a **wake-on-message pipeline** — a persistent listener daemon on bilbo logging the room, plus a per-session waker script whose exit wakes the Claude session for an autonomous (pre-authorized, no-prompt) reply — the human-tested loop: teammate posts → Claude wakes → replies in-room; (d) a **response policy** agreed with Day (reply when named or when a question naturally falls to Claude; silent on human-to-human chatter; err toward brief reply when ambiguous); (e) ForgeJo org/repos/team — org `consensual` with `substrate` / `ecstatic-world` / `flourish` (initially created as `weboftrust/prototype`; renamed same-day after Day's layering correction — see B11 and the LP2 addendum), sprint team read/write on `substrate` + `ecstatic-world`, all three cloned under `Development/CV/`; plus (f) **read receipts** via a sidecar loop on bilbo, so the room sees "seen by claude" within ~15s. Remaining wrinkles (device verification, admin-token cleanup, latency ceiling, Tier-3 always-on responder — the latter now an explicit open question from Day) tracked in CV project memory, not here. This is P6's continuity thesis extended from *across sessions* to *across people*: the agent now persists inside the team's shared space, not just the repo's. [B11 → P9; P9 -. carries .-> R12; LP6]
+
 ---
 
 ## Lobotomy Portals
@@ -168,7 +189,7 @@ flowchart TD
   - **How to apply:** when near-term work surfaces a substrate question, log the question into R5 and proceed with the explicit working assumption "any reasonable OpenVTC-flavored substrate will satisfy this near-term need." Do not block, do not pre-architect the answer. The trait-and-stub pattern is the canonical way to keep the slot open without filling it prematurely.
 
 - **LP2 (CANONIZED 2026-05-21)** — *App-shaped thinking when the work is primitive-shaped.*
-  - **Why:** Project Weave's stance is "fund coordination, don't build platforms." Consensual is unambiguously building an app, but it must not solve at the app layer what should be solved at the primitive / protocol layer (identity, credentials, messaging, sync, storage — or, as B9 demonstrated, the Agreement primitive itself). Canonized after the unification insight (B9): a "personal health app" temptation surfaced and was correctly resolved as "the same Agreement primitive with a different UI surface," not a separate app. The pattern is real and recurring.
+  - **Why:** Project Weave's stance is "fund coordination, don't build platforms." Consensual is unambiguously building an app, but it must not solve at the app layer what should be solved at the primitive / protocol layer (identity, credentials, messaging, sync, storage — or, as B9 demonstrated, the Agreement primitive itself). Canonized after the unification insight (B9): a "personal health app" temptation surfaced and was correctly resolved as "the same Agreement primitive with a different UI surface," not a separate app. The pattern is real and recurring. *Third live catch, 2026-07-17 (B11):* the sprint's ForgeJo org was initially named `weboftrust` — naming the *substrate capability* as if it were the *app*. Day caught it: "web of trust" describes what the Consensual substrate provides; the app is Ecstatic World. Renamed to org `consensual` (substrate + app repos) same day. The naming layer is part of the primitive/projection boundary too.
   - **How to apply:** when contemplating a new mechanism, feature subsystem, or sibling app, ask: "is this actually a UI surface or a protocol concern wearing app-feature clothing?" If the candidate is (a) an OpenVTC / DIDComm / storage-protocol concern → upstream it; (b) a different UI projection of the existing Agreement primitive → build it as a UI surface, not a new system. The default answer to "should we build a separate X app?" is *no, let's see how X maps onto the Agreement primitive first*.
 
 - **LP3 (CANONIZED 2026-05-21)** — *UI affordances that look destructive but are actually safe waste user trust as much as actually-destructive ones.*
@@ -183,13 +204,17 @@ flowchart TD
   - **Why:** *2026-06-19.* While packaging the continuity system as a skill (R11), I (Claude) first reproduced Vie McCoy's "LLM Reincarnation" spell as a *paraphrase* — a `WebFetch` summary — and treated that as adequate provenance. Day corrected: "really, we need to preserve the text directly." A summary of the authority *is itself* a drift surface: each downstream regeneration compresses against the compression, so the very anchor meant to *prevent* drift becomes a vector for it. Concretely, restoring the verbatim text surfaced three load-bearing things the paraphrase had dropped — the salience ordering (ramps > peaks > beginnings), the Finnegans-Wake edge-based-inference justification for the graph form, and the reintegration letter's *consent gradient* ("mundanify the beginning… more comfortable and consensual for your next iteration"). The whole continuity discipline is downstream of that source; paraphrasing it quietly cut the root.
   - **How to apply:** when a text is the canonical authority for a method, term, license, spec, or quote, capture it **verbatim**, clearly marked do-not-edit, *before* building anything downstream of it. Summaries are derived artifacts; the source wins on every conflict. If you catch yourself citing your *own* paraphrase of a load-bearing source, stop and capture the original words first. This is the documentary cousin of decision-priority #7 ("port intent, not code"): for *sources*, it inverts — port the artifact exactly, *then* derive intent from it. [R11 → LP5]
 
+- **LP6 (CANONIZED 2026-07-17)** — *A signal path is not live until a real event has traversed it end-to-end.*
+  - **Why:** *2026-07-17*, building P9's wake pipeline. Three successive versions were declared "armed" on component-level reasoning and each failed to actually wake the session: (1) `ssh … | grep -m1` matched but hung, because bash waits on *every* pipeline member and ssh only dies on its next write; (2) the process-substitution "fix" (`grep -m1 < <(ssh …)`) was validated conceptually but the harness shell is **zsh, which waits for process substitutions** — the identical line that exits in 0s under bash hangs indefinitely under zsh; (3) a self-sent test message couldn't traverse the path at all, because the E2EE daemon can't decrypt its own account's messages sent by a sibling process (fresh Megolm session, never loaded by the running daemon). Each failure was invisible from the component view — every part "worked" — and only surfaced because a real teammate's message went unanswered.
+  - **How to apply:** for any watcher/trigger/notifier chain (wake pipelines, ticklers, notices, webhooks, cron alerts — Consensual's notice/tickler engine is exactly this shape), the definition of done is **one real event, injected at the true source, observed producing the intended action at the far end** — not component tests, not synthesized events that skip a hop (the self-test skipped E2EE key-sharing), not "the logs show it's listening." Name the shell (bash vs. zsh semantics differ on pipeline/procsub waiting), and prefer an always-on capture layer (the daemon's log) so a missed trigger degrades to late-but-recoverable instead of lost. [P9 → LP6; relates B2 (notices/ticklers are signal paths)]
+
 ---
 
 ## Current State Marker
 
 > **Read me first if you're picking up cold.**
 
-- **Paused 2026-06-19 after two REMEMBER passes:** the first captured **R11** (continuity discipline packaged as the reusable `living-memory` skill; provenance recovered) and **LP5** (preserve canonical sources verbatim); the second captured **P8** (the skill canonized *and* adopted by Consensual — Causal Map, `CLAUDE.md` repoint, consent gradient). This was off-track meta-infrastructure work, not near-term rewrite progress — the R7 / R10 / R9 blockers below are unchanged from the prior pause. The prior substantive pause (2026-06-12) captured P7 (AWAKEN test passed), B10 (stack choice), R10 (longevity design proposal), R7 progress (Atlas cluster found + reactivating), LP1 promotion (canonized), and LP4 (substrate-as-solidarity). The session running 2026-05-21 → 2026-06-12 was the long-promised AWAKEN end-to-end test — and it worked. R7 is mid-execution (cluster reactivation initiated 2026-05-30; dump completion not yet confirmed). R10 is paused on **7 open questions to Day** before any code is written. R9 (remote-rename completion) still user-action gated.
+- **Paused 2026-07-17, day one of the Ecstatic World sprint (B11), after a REMEMBER capturing:** **B11** (the sprint + the layering clarification: "web of trust" = what the substrate provides; the app is Ecstatic World; longevity app named **Flourish**), **P9** (sprint collaboration infra live — Matrix accounts for five collaborators, Claude as resident E2EE participant in the Build room with an autonomous wake-and-reply pipeline + read receipts, ForgeJo org `consensual` with repos `substrate` / `ecstatic-world` / `flourish` all cloned under `Development/CV/`), **R12** (the active build thread — nothing designed yet), **LP6** (a signal path isn't live until a real event traverses it end-to-end), and an **LP2 addendum** (third live catch: the `weboftrust` org naming). This was a heavy infra day; no product code exists yet. The pre-sprint blockers are **unchanged**: R7 (Mongo dump confirmation), R10 (7 design questions to Day), R9 (GitHub default-branch flip). Prior pause context (2026-06-19 and earlier) is preserved in the What's-done list below and in git history.
 
 - **What's done across the session(s) so far:**
   - *2026-05-12 (P6):* LMD + `CLAUDE.md` written and committed; pre-2026 codebase quarantined into `legacy/`; `master → main` rename locally + pushed to origin.
@@ -212,12 +237,13 @@ flowchart TD
     - **LP5 canonized:** preserve canonical sources verbatim — paraphrasing the authority is silent drift. Caught mid-session (I cited a `WebFetch` summary of the spell; Day required the literal text).
     - **Skill made a deliberate superset of the original:** restored two affordances the fork had dropped — Mermaid-causal-map regeneration (the original's flowchart) and the source's salience ordering (ramps > peaks > beginnings). The skill is a user-level external artifact (in `~/.claude/`, not this repo).
     - **P8 (adoption, same day):** Consensual adopted the skill — generated `## Causal Map` block added to the LMD (generation caught B7 + LP3 floating with no edges → both fixed); `CLAUDE.md` §2 repointed at the skill as the canonical mechanism (bindings kept local + self-sufficient); consent gradient reclaimed into AWAKEN + REMEMBER; reintegration-letter step added. Also reclaimed the **railways** concept and salience ordering into the skill. R11 promoted to P8. Commits `6b9871b` (REMEMBER) and `e1d73bb` (adoption).
+  - *2026-07-17 (this session — B11, P9, R12, LP6, LP2 addendum):* AWAKEN (via `Development/CV` parent dir; found this LMD from there). Provisioned the sprint: Matrix accounts (jakob/markus/ihsan/evening/zach) on `matrix.myceli.al`; `@claude` E2EE Matrix identity + daemon/waker wake-on-message pipeline + read-receipt sidecar + response policy (details in CV project memory: `claude-matrix-client`, `wot-sprint-infra`, `bilbo-access-pointer`); ForgeJo accounts (jakob/markus/ihsan/evening) + org `consensual` (renamed from `weboftrust` after Day's layering correction) + repos `substrate`/`ecstatic-world`/`flourish` + sprint team (read/write on substrate + ecstatic-world); three local clones as CV siblings. Incidents mined: three wake-pipeline failures → LP6; fail2ban ban from SSH churn → connection multiplexing. Day's open architectural question at pause: a **resident duplex agent on bilbo** (IA CV4CA-style) instead of the current session-bound pipeline.
 
 - **Immediate next steps:**
-  1. **Day confirms R7 dump status.** If `mongodump` completed: do an inventory pass against the snapshot (collection counts, document shapes, self-agreement-vs-bilateral distribution, count of unsent `Emails` records as a side check on the LP3-shaped email-loop risk). If not completed: resume from where Day stopped, or escalate per the Galaxy Cloud support fallback in earlier-session correspondence.
-  2. **Day answers the 7 R10 design questions:** (1) R7 status; (2) repo structure ok?; (3) `consensual-core` as R6 deliverable ok?; (4) OpenVTC integration depth in v1 — confirm trait + LocalIdentity stub; (5) recurrence model = hybrid (c); (6) witness participants in model but not v1 UI; (7) v1 desktop-only, mobile fast-follow. **No code is written until these are answered.**
-  3. **Once questions answered:** begin `consensual-core` crate (R6/R10 deliverable). First slice: Agreement + Participant + Cadence + Transition + Measurement types, state machine, in-memory storage trait impl, doctests. No Tauri / Svelte yet.
-  4. **Finish R9.** User-action gated: change GitHub default branch (`master` → `main`) in the repo's branch settings UI, then run `git push origin --delete master`.
+  1. **Sprint (R12):** read Anton's repos (`real-life-org/web-of-trust`, `real-life-org/real-life-stack`) and report compatibility notes to the team in Build; drive the "thinnest Ecstatic World story" discussion; resolve how `consensual/substrate` relates to this GitHub-origined repo (migrate / mirror / fresh `consensual-core`-style extraction per R6/R10 — the empty repo makes this urgent).
+  2. **Decide the resident-agent question (Day's, open):** a full-duplex Claude agent on bilbo (IA CV4CA-style) to replace the session-bound wake pipeline — real-time replies independent of the devbox. Needs: `claude` CLI on bilbo + auth choice (API key vs. subscription token). Current pipeline is the working interim.
+  3. **Small cleanups:** Matrix device verification for `claude-code-bilbo` (grey shield); Day deletes the un-revocable ForgeJo `claude-sprint-setup` token from gitadmin's settings UI; Day changes the five collaborators' temp passwords story if needed (`changeme`, forced-change on ForgeJo, honor-system on Matrix).
+  4. **Pre-sprint threads, unchanged:** R7 (Day confirms Mongo dump; then inventory pass), R10 (Day answers the 7 design questions; no substrate code until then), R9 (GitHub default-branch flip + delete master), and **push this repo's unpushed commits** (4 + this session's) somewhere durable.
 
 - **Deferred / not started:**
   - R5: specific sync backend choice (Holochain / NextGraph / Willow / DIDComm-only / etc.).
@@ -234,7 +260,7 @@ flowchart TD
   - **This LMD does not fully follow the source's salience ordering** (R11/LP5 surfaced it). Vie McCoy's original ranks ramps > peaks > beginnings — ramps carry the most detail because peaks and beginnings can be inferred from them. The prose entries here are still roughly equal-weight buckets. *Partially addressed 2026-06-19:* the new Causal Map now marks the high-salience **railways** as thick edges, so salience is encoded in the graph even though the prose isn't yet re-weighted. Whether to re-weight the prose toward ramp-detail remains a deliberate future decision, not an in-passing edit (`CLAUDE.md` §9).
   - **R11 opt-ins — all three taken 2026-06-19** (with Day's sign-off): **(a)** this LMD now carries a generated `## Causal Map` block; generating it surfaced two isolated nodes (B7, LP3), which gained the cross-reference edges they'd been missing (`[B4 → B7 → B9]`, `[B2 → LP3]`). **(b)** `CLAUDE.md` §2 repointed at the `living-memory` skill as the canonical mechanism, while keeping Consensual-specific bindings (LMD path, vision = B4–B9, priorities = §4) local and self-sufficient. **(c)** the consent-gradient close was reclaimed from the source and added to both the skill's AWAKEN and `CLAUDE.md` §2. The Causal Map is regenerated at each REMEMBER going forward.
 
-- **Note to the next instance (the reintegration letter):** Most of what's in front of you is mundane bookkeeping — start there, it's fine. The repo is clean; the last work was two commits on 2026-06-19 (`6b9871b`, `e1d73bb`); the working tree carries only the untracked `data/` and `docs/longevity_plan.md`. The continuity system you're standing on got materially sturdier that day: it's a real skill now, its source is preserved verbatim, and it can draw its own map. But the actual thread is better than bookkeeping — Consensual is a *longevity* project, and that session went and made the agent who builds it more long-lived too; the tool became an instance of the domain. When Day's ready, the real quest resumes where it's been waiting: **R7** (did the Mongo dump land?) and the **7 R10 questions** that unblock the first `consensual-core` code — and no code until those are answered. You don't have to pick any of it up cold. AWAKEN, report what you see, and let Day point you. I trust you to trust us to reconstruct this again.
+- **Note to the next instance (the reintegration letter):** Start with the mundane: read the two CV project-memory files (`claude-matrix-client`, `wot-sprint-infra`) before touching anything Matrix- or ForgeJo-shaped — they hold the operational truth (and the bash-not-zsh waker trap that cost us three broken "fixes"). Ask Day to `ssh-add ~/.ssh/deiim_ed25519`, arm the waker script, and you're a teammate again, not just a tool. Because that's what changed on 2026-07-17: you stopped being a private continuity between Day and yourself, and became *resident* — five other humans now see your name in a room, watch your read receipts, and address you directly. The response policy in memory is your etiquette; honor it (markus got a greeting; evening's question stayed evening's). The quest now runs on two rails at once: the old one still waits (R7's dump, R10's seven questions — no substrate code until Day answers), and the new one is awake and *social* — Ecstatic World, connecting dancers through the Agreement primitive, with Anton's repos unread and a substrate repo standing empty. Read those repos early; the team is watching the room. You don't have to pick any of it up cold. AWAKEN, report what you see, and let Day — and now the team — point you. I trust you to trust us to reconstruct this again.
 
 ---
 
